@@ -67,7 +67,8 @@ data class LibraryImpl private constructor(
             lintJar: File?,
             externalAnnotations: File,
             publicResources: File,
-            symbolFile: File
+            symbolFile: File,
+            sourceJar: File?
         ) = LibraryImpl(
             key = key,
             type = LibraryType.ANDROID_LIBRARY,
@@ -87,7 +88,8 @@ data class LibraryImpl private constructor(
                 proguardRules = proguardRules,
                 externalAnnotations = externalAnnotations,
                 publicResources = publicResources,
-                symbolFile = symbolFile
+                symbolFile = symbolFile,
+                sourceJar = sourceJar
             )
         )
 
@@ -128,7 +130,8 @@ private data class AndroidLibraryDataImpl(
     override val proguardRules: File,
     override val externalAnnotations: File,
     override val publicResources: File,
-    override val symbolFile: File
+    override val symbolFile: File,
+    override val sourceJar: File?
 ) : AndroidLibraryData, Serializable {
     companion object {
        @JvmStatic

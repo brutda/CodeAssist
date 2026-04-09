@@ -236,6 +236,7 @@ class LibraryServiceImpl(
                         externalAnnotations = File(folder, SdkConstants.FN_ANNOTATIONS_ZIP),
                         publicResources = File(folder, SdkConstants.FN_PUBLIC_TXT),
                         symbolFile = File(folder, SdkConstants.FN_RESOURCE_TEXT),
+                        sourceJar = File(folder, "res-src.jar").takeIf { it.exists() },
 
                         lintJar = artifact.publishedLintJar,
                         artifact = artifact.artifactFile!!,

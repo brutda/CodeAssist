@@ -67,6 +67,11 @@ interface ExternalAndroidLibrary {
     val resApkFile: PathString?
 
     /**
+     * Path to the source jar for this library.
+     */
+    val sourceJar: PathString?
+
+    /**
      * Returns true if this [ExternalAndroidLibrary] contributes any resources. Resources may be packaged
      * as either a res.apk file or a res folder.
      */

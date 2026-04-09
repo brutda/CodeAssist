@@ -13,6 +13,7 @@ public class CodeAssistAndroidLibrary extends CodeAssistLibrary {
     private File symbolFile;
     private File resStaticLibrary;
     private File resFolder;
+    private File sourceJar;
 
     public void setCompileJarFiles(List<File> compileJarFiles) {
         this.compileJarFiles = compileJarFiles;
@@ -64,5 +65,14 @@ public class CodeAssistAndroidLibrary extends CodeAssistLibrary {
 
     public File getResFolder() {
         return resFolder;
+    }
+
+    public void setSourceJar(File sourceJar) {
+        this.sourceJar = sourceJar;
+    }
+
+    @Nullable
+    public File getSourceJar() {
+        return sourceJar;
     }
 }

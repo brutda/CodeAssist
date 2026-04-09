@@ -144,10 +144,13 @@ public class AarProtoResourceRepository extends AbstractAarResourceRepository {
    *
    * @param resApkFile the res.apk file
    * @param libraryName the name of the library
+   * @param sourceJar the source JAR file
    * @return the created resource repository
    */
   @NotNull
-  public static AarProtoResourceRepository create(@NotNull Path resApkFile, @NotNull String libraryName) {
+  public static AarProtoResourceRepository create(@NotNull Path resApkFile,
+                                                  @NotNull String libraryName,
+                                                  @Nullable Path sourceJar) {
     Loader loader = new Loader(resApkFile, TRIVIAL_CONFIG_FILTER, TRIVIAL_RESOURCE_TYPE_FILTER);
     try {
       loader.readApkFile();
@@ -157,9 +160,7 @@ public class AarProtoResourceRepository extends AbstractAarResourceRepository {
       return new AarProtoResourceRepository(loader, libraryName, null);
     }
 
-    // TODO: Make the source jar a parameter of this method and stop relying on a name convention here.
-    Path sourceJar = getSourceJarPath(resApkFile);
-    if (!Files.exists(sourceJar)) {
+    if (sourceJar != null && !Files.exists(sourceJar)) {
       sourceJar = null;
     }
 
@@ -167,20 +168,6 @@ public class AarProtoResourceRepository extends AbstractAarResourceRepository {
     AarProtoResourceRepository repository = new AarProtoResourceRepository(loader, libraryName, sourceJar);
     loader.loadRepositoryContents(repository);
     return repository;
-  }
-
-  /**
-   * Returns the path of the source JAR file given the path of res.apk. The name of the source jar is obtained
-   * by replacing the ".apk" file name suffix with "-src.jar".
-   */
-  private static Path getSourceJarPath(@NotNull Path resApkFile) {
-    String filename = resApkFile.getFileName().toString();
-    int extensionPos = filename.lastIndexOf('.');
-    if (extensionPos >= 0) {
-      filename = filename.substring(0, extensionPos);
-    }
-    filename += "-src.jar";
-    return resApkFile.resolveSibling(filename);
   }
 
   @Override

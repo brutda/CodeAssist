@@ -350,15 +350,12 @@ public class ResourceRepositoryManager {
             if (!library.getResFolder().exists() && library.getResStaticLibrary() == null) {
                 continue;
             }
-            ExternalLibraryImpl externalLibrary = new ExternalLibraryImpl(library.getDeclaration(),
-                    null,
-                    null,
-                    "",
-                    new RecursiveResourceFolder(toPathString(library.getResFolder())),
-                    null,
-                    toPathString(library.getSymbolFile()),
-                    library.getResStaticLibrary() == null ? null : toPathString(library.getResStaticLibrary())
-            );
+            ExternalLibraryImpl externalLibrary = new ExternalLibraryImpl(library.getDeclaration())
+                    .withPackageName("")
+                    .withResFolder(new RecursiveResourceFolder(toPathString(library.getResFolder())))
+                    .withSymbolFile(toPathString(library.getSymbolFile()))
+                    .withResApkFile(library.getResStaticLibrary() == null ? null : toPathString(library.getResStaticLibrary()))
+                    .withSourceJar(library.getSourceJar() == null ? null : toPathString(library.getSourceJar()));
             futures.put(externalLibrary, executor.submit(() -> factory.apply(externalLibrary)));
         }
 
