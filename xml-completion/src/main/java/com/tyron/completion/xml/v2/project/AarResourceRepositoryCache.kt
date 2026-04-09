@@ -53,7 +53,9 @@ class AarResourceRepositoryCache private constructor() {
 
         val resApkFile = resApkPath.toPath() ?: throw IllegalArgumentException("Cannot find $resApkPath for ${library.libraryName()}")
 
-        return getRepository(resApkFile, myProtoRepositories) { AarProtoResourceRepository.create(resApkFile, library.libraryName()) }
+        return getRepository(resApkFile, myProtoRepositories) {
+            AarProtoResourceRepository.create(resApkFile, library.libraryName(), library.sourceJar?.toPath())
+        }
     }
 
     fun removeProtoRepository(resApkFile: Path) {

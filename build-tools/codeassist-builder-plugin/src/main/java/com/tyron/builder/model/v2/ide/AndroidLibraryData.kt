@@ -89,4 +89,11 @@ interface AndroidLibraryData {
      * The file may not exist.
      */
     val symbolFile: File
+
+    /**
+     * The source jar for this library
+     *
+     * The file may not exist.
+     */
+    val sourceJar: File?
 }

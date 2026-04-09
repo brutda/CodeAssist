@@ -324,6 +324,11 @@ public class ProjectManager {
                     codeAssistAndroidLibrary.setSymbolFile(androidLibraryData.getSymbolFile());
                     codeAssistAndroidLibrary.setResStaticLibrary(androidLibraryData.getResStaticLibrary());
                     codeAssistAndroidLibrary.setResFolder(androidLibraryData.getResFolder());
+                    try {
+                        codeAssistAndroidLibrary.setSourceJar(androidLibraryData.getSourceJar());
+                    } catch (NoSuchMethodError ignore) {
+                        // handled when using an older version of the builder-plugin
+                    }
                     impl.addLibrary(codeAssistAndroidLibrary);
 
                     // TODO: add res index support

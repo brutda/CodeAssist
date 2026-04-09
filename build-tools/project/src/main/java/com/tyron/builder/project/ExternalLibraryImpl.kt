@@ -11,7 +11,7 @@ import com.android.projectmodel.ResourceFolder
  * came from an AAR file, the build system would extract it somewhere and then provide an instance
  * of [ExternalAndroidLibrary] describing the contents and location of the extracted folder.
  */
-data class ExternalLibraryImpl(
+data class ExternalLibraryImpl @JvmOverloads constructor(
     override val address: String,
 
     /**
@@ -64,7 +64,12 @@ data class ExternalLibraryImpl(
      *
      * This is only known for "AARv2" files, built from namespaced sources.
      */
-    override val resApkFile: PathString? = null
+    override val resApkFile: PathString? = null,
+
+    /**
+     * Path to the source jar for this library.
+     */
+    override val sourceJar: PathString? = null
 ): ExternalAndroidLibrary {
     /**
      * Constructs a new [ExternalAndroidLibrary] with the given address and all other values set to their defaults. Intended to
@@ -81,27 +86,37 @@ data class ExternalLibraryImpl(
     /**
      * Returns a copy of the receiver with the given manifest file. Intended to simplify construction from Java.
      */
-    fun withManifestFile(path: PathString?) = copy(manifestFile = path)
+    fun withManifestFile(path: PathString?): ExternalLibraryImpl = copy(manifestFile = path)
 
     /**
      * Returns a copy of the receiver with the given res folder. Intended to simplify construction from Java.
      */
-    fun withResFolder(path: ResourceFolder?) = copy(resFolder = path)
+    fun withResFolder(path: ResourceFolder?): ExternalLibraryImpl = copy(resFolder = path)
 
     /**
      * Returns a copy of the receiver with the given location. Intended to simplify construction from Java.
      */
-    fun withLocation(path: PathString?) = copy(location = path)
+    fun withLocation(path: PathString?): ExternalLibraryImpl = copy(location = path)
 
     /**
      * Returns a copy of the receiver with the given symbol file. Intended to simplify construction from Java.
      */
-    fun withSymbolFile(path: PathString?) = copy(symbolFile = path)
+    fun withSymbolFile(path: PathString?): ExternalLibraryImpl = copy(symbolFile = path)
 
     /**
      * Returns a copy of the receiver with the given [packageName]. Intended to simplify construction from Java.
      */
-    fun withPackageName(packageName: String?) = copy(packageName = packageName)
+    fun withPackageName(packageName: String?): ExternalLibraryImpl = copy(packageName = packageName)
+
+    /**
+     * Returns a copy of the receiver with the given res.apk file. Intended to simplify construction from Java.
+     */
+    fun withResApkFile(path: PathString?): ExternalLibraryImpl = copy(resApkFile = path)
+
+    /**
+     * Returns a copy of the receiver with the given source jar. Intended to simplify construction from Java.
+     */
+    fun withSourceJar(path: PathString?): ExternalLibraryImpl = copy(sourceJar = path)
 
     /**
      * Returns true iff this [Library] contains no files
